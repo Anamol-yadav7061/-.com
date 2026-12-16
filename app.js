@@ -79,7 +79,7 @@
     hd.innerHTML = `
       <a class="lg" href="index.html">
         <img src="logo.jpg" alt="Anamol Kumar Yadav" onerror="this.outerHTML='<span class=ini>AY</span>'">
-        <span>ANAMOL // STUDIO</span>
+        <span>ANAMOL<span class="brand-tag"> // STUDIO</span></span>
       </a>
       <div class="hd-mid">
         <span class="hd-dot" aria-hidden="true"></span>
@@ -215,6 +215,17 @@
     ).join('');
   });
 
+  /* Smooth anchor jump for #menu etc. */
+  $$('a[href^="#"]').forEach(a => {
+    a.onclick = e => {
+      const target = $(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+  });
+
   /* Initialize Scroll Choreography Engine */
   if (typeof window.__initScrollEngine === 'function') {
     window.__initScrollEngine();
@@ -314,6 +325,7 @@
   /* Contact Form Logic */
   const cf = $('#cf');
   if (cf) {
+    $('#cm').oninput = () => { $('#cer').textContent = ''; };
     cf.onsubmit = async e => {
       e.preventDefault();
       const er = $('#cer');
