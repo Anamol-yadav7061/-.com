@@ -9,28 +9,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <title>Login | Anamol Kumar Yadav</title>
+  <meta name="description" content="Client sign in for Anamol Kumar Yadav web and app development orders.">
 </head>
 <body>
-  <div id="hud"></div>
-  <div id="bar"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div id="bar" aria-hidden="true"></div>
   <header id="hd"></header>
-  <main class="box" data-bg="#08080c" data-fg="#f3f1ee" data-t="Login">
+  <main class="box" data-t="Account / Login">
     <p class="mono ac">// WELCOME BACK</p>
     <h1 class="disp" style="font-size:clamp(54px,12vw,96px)">Login</h1>
     <form id="lf" novalidate>
-      <div class="cta tab">
+      <div class="cta tab" style="margin-top:20px">
         <button type="button" class="btn pri" data-m="in">Login</button>
         <button type="button" class="btn" data-m="up">Create account</button>
       </div>
-      <label id="nl" hidden>Your name<input id="nm" autocomplete="name"></label>
-      <label>Email<input id="em" type="email" autocomplete="email"></label>
-      <label>Password<input id="pw" type="password" autocomplete="current-password"></label>
+      <label id="nl" for="nm" hidden>Your name<input id="nm" autocomplete="name" placeholder="Your full name"></label>
+      <label for="em">Email<input id="em" type="email" autocomplete="email" placeholder="you@example.com"></label>
+      <label for="pw">Password<input id="pw" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label>
       <p id="er" class="er" role="alert"></p>
-      <button class="btn pri" id="go">Login</button>
-      <p style="color:var(--mu);font-size:13px">Demo login: it runs only in your browser. No password is stored or sent anywhere.</p>
+      <button type="submit" class="btn pri" id="go">Login</button>
+      <p style="color:var(--mu);font-size:13px;margin-top:16px">Local session login: details stay in your browser only so your order includes your name and email.</p>
     </form>
   </main>
   <footer id="ft"></footer>
+  <script src="canvas-fx.js"></script>
+  <script src="scroll-engine.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -9,31 +9,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <title>Order | Anamol Kumar Yadav</title>
+  <meta name="description" content="Start your website, mobile app, or security check order with Anamol Kumar Yadav.">
 </head>
 <body>
-  <div id="hud"></div>
-  <div id="bar"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div id="bar" aria-hidden="true"></div>
   <header id="hd"></header>
-  <main class="box" data-bg="#08080c" data-fg="#f3f1ee" data-t="Order">
+  <main class="box" data-t="Project / Order">
     <p class="mono ac">// ORDER A WEBSITE OR APP</p>
     <h1 class="disp" style="font-size:clamp(54px,12vw,96px)">Place your order</h1>
     <div id="gate" hidden>
       <p class="sub">Please log in first, so I know who to reply to.</p>
-      <a class="btn pri" href="login.html?next=order.html">Login to order</a>
+      <div class="cta" style="margin-top:20px">
+        <a class="btn pri" href="login.html?next=order.html">Login to order</a>
+      </div>
     </div>
-    <form id="of" novalidate>
+    <form id="of" novalidate style="margin-top:20px">
       <p class="mono">Logged in as <b class="ac" id="who"></b></p>
       <label>What do you need?</label>
       <div class="chk" id="chk"></div>
-      <label>Budget (optional)<input id="bd" placeholder="for example 20000 INR"></label>
-      <label>Deadline (optional)<input id="dl" placeholder="for example within 1 month"></label>
-      <label>About your project<textarea id="dt" rows="5"></textarea></label>
+      <label for="bd">Budget (optional)<input id="bd" placeholder="e.g. 20000 INR"></label>
+      <label for="dl">Deadline (optional)<input id="dl" placeholder="e.g. within 1 month"></label>
+      <label for="dt">About your project<textarea id="dt" rows="5" placeholder="Describe goals, pages, or features..."></textarea></label>
       <p id="er" class="er" role="alert"></p>
-      <button class="btn pri">Send order</button>
-      <p id="ok" class="ok"></p>
+      <button type="submit" class="btn pri">Send order</button>
+      <p id="ok" class="ok" role="status"></p>
     </form>
   </main>
   <footer id="ft"></footer>
+  <script src="canvas-fx.js"></script>
+  <script src="scroll-engine.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

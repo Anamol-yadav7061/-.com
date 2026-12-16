@@ -8,102 +8,211 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <title>Anamol Kumar Yadav | Website and App Developer</title>
-  <meta name="description" content="Custom websites and mobile apps by Anamol Kumar Yadav. Log in, place your order and get in touch.">
+  <title>Anamol Kumar Yadav | Website &amp; App Developer</title>
+  <meta name="description" content="Custom websites, web apps, mobile apps, and security audits by Anamol Kumar Yadav. Engineered with clean architecture and responsive 60fps interfaces.">
+  <meta property="og:title" content="Anamol Kumar Yadav | Website & App Developer">
+  <meta property="og:description" content="Custom websites, mobile apps, and security checks by Anamol Kumar Yadav. Explore the interactive studio, choose your services, and place your order.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="logo.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Anamol Kumar Yadav",
+    "url": "https://anamol-yadav7061.github.io/-.com/",
+    "email": "mailto:anamolsir7061@gmail.com",
+    "jobTitle": "Website and App Developer",
+    "sameAs": [
+      "https://github.com/Anamol-yadav7061",
+      "https://x.com/AnamolkumarXA",
+      "https://youtube.com/@anamolkumar-e1k",
+      "https://www.instagram.com/anamol_7061",
+      "https://t.me/AnamolKumarsir",
+      "https://reddit.com/user/Devloper7061"
+    ]
+  }
+  </script>
 </head>
 <body>
-  <div id="hud"></div>
-  <div id="bar"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div id="bar" aria-hidden="true"></div>
   <header id="hd"></header>
 
   <main>
-    <section class="hero" data-bg="#050508" data-fg="#f4f4f6" data-t="00 / Start">
-      <div class="glow"></div>
-      <div class="hero-orbit" id="hero-orbit"></div>
-      <div class="hero-inner" id="hero-inner">
-        <div class="hero-badge">
-          <img src="logo.jpg" alt="Anamol Kumar Yadav">
-          <span class="mono ac">// ANAMOL KUMAR YADAV &middot; WEB &amp; APP STUDIO</span>
+    <!-- 00 / START -->
+    <section class="hero-scene" id="s-hero" data-t="00 / Start">
+      <div class="hero">
+        <div class="hero-inner" id="hero-inner">
+          <div class="hero-badge">
+            <img src="logo.jpg" alt="Anamol Kumar Yadav">
+            <span class="mono ac">// ANAMOL KUMAR YADAV &middot; WEB &amp; APP STUDIO</span>
+          </div>
+          <h1 class="disp">
+            <span class="line"><b style="--i:1">WEBSITES</b> <b style="--i:2" class="ac">&amp; APPS</b></span>
+            <span class="line"><b style="--i:3">BUILT TO</b> <b style="--i:4">IMPRESS.</b></span>
+          </h1>
+          <p class="sub">Custom websites and mobile apps — designed, engineered, security-tested, and shipped end to end. Choose your stack and start your build.</p>
+          <div class="cta" style="margin-top:26px">
+            <a class="btn pri" href="order.html">Order a project</a>
+            <a class="btn" href="#menu">See services</a>
+          </div>
         </div>
-        <h1 class="disp">
-          <span><b style="--i:1">WEBSITES</b></span>
-          <span><b style="--i:2" class="ac">&amp; APPS</b></span><br>
-          <span><b style="--i:3">BUILT TO</b></span>
-          <span><b style="--i:4">IMPRESS.</b></span>
-        </h1>
-        <p class="sub">Custom websites and mobile apps, designed, built, secured and delivered. Log in, place your order, and let&rsquo;s build it.</p>
-        <div class="cta" style="margin-top:20px">
-          <a class="btn pri" href="order.html">Order a project</a>
-          <a class="btn" href="#menu">See services</a>
+
+        <div class="hero-rig-wrap" aria-hidden="true">
+          <div class="hero-rig" id="hero-rig">
+            <div class="hero-ring" id="hero-ring-1"></div>
+            <div class="hero-ring inner" id="hero-ring-2"></div>
+            <div class="cube-shell">
+              <div class="cube-face cf-1">FRONTEND</div>
+              <div class="cube-face cf-2">BACKEND</div>
+              <div class="cube-face cf-3">SECURITY</div>
+              <div class="cube-face cf-4">MOBILE</div>
+              <div class="cube-face cf-5">CLOUD</div>
+              <div class="cube-face cf-6">DESIGN</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cue mono">
+          <span>SCROLL TO EXPLORE</span>
+          <span class="cue-line" aria-hidden="true"></span>
         </div>
       </div>
-      <div class="cue mono">SCROLL</div>
     </section>
 
-    <section class="scene" id="s-layers" style="height:400vh" data-bg="#050508" data-fg="#f4f4f6" data-t="01 / Layers">
+    <!-- 01 / ARCHITECTURE LAYERS -->
+    <section class="scene" id="s-layers" style="height:380vh" data-t="01 / Layers">
       <div class="sticky lay">
         <div>
-          <p class="mono ac scrub">// 01 &middot; EVERY LAYER</p>
+          <p class="mono ac scrub">// 01 &middot; FULL-STACK ARCHITECTURE</p>
           <h2 class="disp scrub">Every layer<br>matters.</h2>
-          <p id="lcap"></p>
+          <div class="layer-meta">
+            <div class="layer-steps" id="l-pips" aria-hidden="true"></div>
+            <p id="lcap"><b>01 Design</b>Clear hierarchy, custom typography and crafted UI systems.</p>
+          </div>
         </div>
-        <div class="stage">
+        <div class="stage" aria-hidden="true">
           <div class="stk" id="stk"></div>
         </div>
       </div>
     </section>
 
-    <section class="scene" id="s-deliver" style="height:420vh" data-bg="#0a0d16" data-fg="#f4f4f6" data-t="02 / Delivery">
+    <!-- 02 / DELIVERY PIPELINE -->
+    <section class="scene" id="s-deliver" style="height:400vh" data-t="02 / Delivery">
       <div class="sticky dl">
-        <h2 class="disp scrub">We deliver.</h2>
-        <div class="orbit-stage">
+        <div class="dl-head">
+          <p class="mono ac scrub">// 02 &middot; EXECUTION PIPELINE</p>
+          <h2 class="disp scrub">We deliver.</h2>
+        </div>
+
+        <div class="orbit-stage" aria-hidden="true">
           <div class="gyro" id="gyro">
             <div class="ring r1" id="r1"></div>
             <div class="ring r2" id="r2"></div>
             <div class="ring r3" id="r3"></div>
-            <div class="core-node" id="core-node">LIVE</div>
+            <div class="ring r4" id="r4"></div>
+            <div class="core-node" id="core-node">0%</div>
           </div>
         </div>
-        <p class="cap" id="dcap">01 // Architecture &amp; UI Blueprint</p>
+
+        <div class="dl-phases">
+          <div class="dl-phase on">
+            <span class="mono">PHASE 01</span>
+            <strong>Architecture &amp; UI</strong>
+          </div>
+          <div class="dl-phase">
+            <span class="mono">PHASE 02</span>
+            <strong>Security Hardening</strong>
+          </div>
+          <div class="dl-phase">
+            <span class="mono">PHASE 03</span>
+            <strong>Production Build</strong>
+          </div>
+          <div class="dl-phase">
+            <span class="mono">PHASE 04</span>
+            <strong>Live Deployment</strong>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="hz" data-hp data-bg="#03123a" data-fg="#ffffff" data-t="03 / Outcome">
-      <p class="mono scrub">// 03 &middot; THE OUTCOME</p>
-      <h2 class="disp scrub">Websites that work as hard as you do.</h2>
-      <p class="sub scrub">Fast, secure and made to bring you customers. From the first sketch to the day it goes live.</p>
-      <div class="cta scrub" style="margin-top:20px">
-        <a class="btn pri" href="order.html">Start your project</a>
+    <!-- 03 / 3D FLYTHROUGH OUTCOME -->
+    <section class="hz-scene" id="s-outcome" data-hp data-t="03 / Outcome">
+      <div class="hz">
+        <div class="fly-plane" id="fly-plane">
+          <p class="mono ac">// 03 &middot; THE OUTCOME</p>
+          <h2 class="disp">Websites built to work as hard as you do.</h2>
+          <p class="sub">Fast, mobile-ready, and security-audited before launch. From initial wireframes to your live domain.</p>
+          <div class="pillars">
+            <div class="pillar">
+              <span class="mono">01 / SPEED</span>
+              <b>60fps Interactions</b>
+              <p>Lean assets and hardware-accelerated scroll motion.</p>
+            </div>
+            <div class="pillar">
+              <span class="mono">02 / SECURITY</span>
+              <b>Audited Code</b>
+              <p>Sanitized forms, strict validation, zero exposed secrets.</p>
+            </div>
+            <div class="pillar">
+              <span class="mono">03 / MOBILE</span>
+              <b>Responsive First</b>
+              <p>Tested across phones, tablets, and desktop screens.</p>
+            </div>
+            <div class="pillar">
+              <span class="mono">04 / HANDOVER</span>
+              <b>Full Ownership</b>
+              <p>Clean GitHub repositories and clear deployment guides.</p>
+            </div>
+          </div>
+          <div class="cta" style="margin-top:26px">
+            <a class="btn pri" href="order.html">Start your project</a>
+          </div>
+        </div>
+        <div class="hzg" aria-hidden="true"></div>
       </div>
-      <div class="hzg"></div>
     </section>
 
-    <div class="mq" id="mq" data-bg="#050508" data-fg="#f4f4f6" data-t="04 / Services"></div>
+    <!-- 04 / DUAL OPPOSING MARQUEE -->
+    <div class="mq-wrap" id="mq" data-t="04 / Capabilities" aria-hidden="true"></div>
 
-    <section class="sec" id="menu" data-bg="#050508" data-fg="#f4f4f6" data-t="04 / Build your order">
-      <p class="mono ac scrub">// 04 &middot; BUILD YOUR ORDER</p>
-      <h2 class="disp scrub">Pick what you need.</h2>
-      <p class="sub scrub">Tap the services you want, then continue to place your order. You will be asked to log in.</p>
+    <!-- 05 / SERVICE SELECTOR -->
+    <section class="sec" id="menu" data-t="05 / Services">
+      <p class="mono ac scrub">// 05 &middot; BUILD YOUR ORDER</p>
+      <h2 class="disp mask-reveal">Pick what you need.</h2>
+      <p class="sub scrub">Select the services for your project below, then continue to place your order.</p>
       <div class="grid" id="menu-grid"></div>
-      <div class="cta scrub" style="margin-top:28px">
+      <div class="order-bar scrub">
+        <span class="mono">Selected services will carry straight into your order form.</span>
         <a class="btn pri" href="order.html">Continue to order (<span id="pk">0</span>)</a>
       </div>
     </section>
 
-    <section class="sec" data-bg="#050508" data-fg="#f4f4f6" data-t="05 / Contact">
-      <p class="mono ac scrub">// 05 &middot; CONTACT</p>
-      <h2 class="disp scrub">Let&rsquo;s talk.</h2>
-      <form id="cf" class="scrub" style="max-width:520px" novalidate>
-        <label>Your message<textarea id="cm" rows="4"></textarea></label>
-        <p id="cer" class="er" role="alert"></p>
-        <button class="btn pri">Send message</button>
-        <p id="cok" class="ok"></p>
-      </form>
-      <div class="soc scrub" data-so></div>
+    <!-- 06 / CONTACT & SOCIALS -->
+    <section class="sec" id="s-contact" data-t="06 / Contact">
+      <p class="mono ac scrub">// 06 &middot; DIRECT CONTACT</p>
+      <h2 class="disp mask-reveal">Let&rsquo;s talk.</h2>
+      <div class="contact-grid">
+        <form id="cf" class="scrub-side" style="--dx:-32px" novalidate>
+          <label for="cm">Your message
+            <textarea id="cm" rows="5" placeholder="Tell me about your website, app, or timeline..."></textarea>
+          </label>
+          <p id="cer" class="er" role="alert"></p>
+          <button type="submit" class="btn pri">Send message</button>
+          <p id="cok" class="ok" role="status"></p>
+        </form>
+
+        <div class="scrub-side" style="--dx:32px">
+          <p class="mono ac" style="margin-top:16px">// CONNECT ELSEWHERE</p>
+          <div class="soc" data-so></div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer id="ft"></footer>
+  <script src="canvas-fx.js"></script>
+  <script src="scroll-engine.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
