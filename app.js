@@ -59,7 +59,7 @@
   const mn = $('#menu-grid');
   if (mn) {
     const P = pick();
-    mn.innerHTML = SV.map(([k, t, d], i) => `<button class="svc rv-flip${P.includes(k) ? ' sel' : ''}" data-k="${k}" style="transition-delay:${i * 0.08}s"><i>0${i + 1}</i><b>${t}</b><span>${d}</span></button>`).join('');
+    mn.innerHTML = SV.map(([k, t, d], i) => `<button class="svc scrub${P.includes(k) ? ' sel' : ''}" data-k="${k}"><i>0${i + 1}</i><b>${t}</b><span>${d}</span></button>`).join('');
     $('#pk').textContent = P.length;
     $$('.svc', mn).forEach(b => b.onclick = () => {
       b.classList.toggle('sel');
@@ -79,48 +79,19 @@
   const mq = $('#mq');
   if (mq) {
     const h = ['WEBSITES', 'APPS', 'ONLINE STORES', 'SECURITY', 'FAST', 'RESPONSIVE'].map(x => `<span>${x} &bull;</span>`).join('');
-    mq.innerHTML = `<div>${h}${h}</div>`;
+    mq.innerHTML = `<div id="mq-track">${h}${h}${h}</div>`;
   }
 
   /* =========================================================
-     DOWN-SWIPE-ONLY REVEAL ENGINE
-     - Animates when swiping/scrolling DOWN
-     - Settles immediately without animation when scrolling UP
+     BIDIRECTIONAL SCROLL-SCRUBBED ANIMATION ENGINE
+     - Everything animates forward on scroll DOWN and reverses on scroll UP
      ========================================================= */
-  let lastY = scrollY;
-  let scrollDir = 'down';
-  addEventListener('scroll', () => {
-    const y = scrollY;
-    if (y > lastY) scrollDir = 'down';
-    else if (y < lastY) scrollDir = 'up';
-    lastY = y;
-  }, { passive: true });
-
-  const rvEls = $$('.rv, .rv-left, .rv-right, .rv-scale, .rv-flip');
-  if ('IntersectionObserver' in window && !RM) {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          if (scrollDir === 'up') {
-            e.target.classList.add('instant', 'on');
-          } else {
-            e.target.classList.add('on');
-          }
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.16 });
-    rvEls.forEach(el => io.observe(el));
-  } else {
-    rvEls.forEach(el => el.classList.add('on'));
-  }
-
-  /* Sticky scroll-driven scenes (progresses forward on down-swipe, stays settled on up-swipe) */
   const E = t => t * t * (3 - 2 * t);
   const L = (a, b, t) => a + (b - a) * t;
   const C = t => Math.min(1, Math.max(0, t));
   const SC = [];
 
+  /* 01 / Layers: 3D stack rotates & expands/collapses with scroll */
   const lay = $('#stk');
   if (lay) {
     const sl = LY.map(([t], k) => {
@@ -131,7 +102,10 @@
       return d;
     });
     SC.push([$('#s-layers'), p => {
-      const g = L(6, 78, E(C(p * 1.4)));
+      const g = L(6, 82, E(C(p * 1.25)));
+      const rotZ = L(-35, 15, p);
+      const rotX = L(62, 50, p);
+      lay.style.transform = `rotateX(${rotX}deg) rotateZ(${rotZ}deg)`;
       sl.forEach((s, k) => s.style.transform = `translateZ(${k * g}px)`);
       const i = Math.min(4, Math.floor(p * 5)), k = 4 - i;
       sl.forEach((s, j) => s.classList.toggle('on', j == k));
@@ -139,31 +113,57 @@
     }]);
   }
 
-  const dv = $('#tr');
-  if (dv) {
-    const set = (id, a, v) => document.getElementById(id).setAttribute(a, v);
-    const PH = ['Your idea gets picked up.', 'Built, tested and loaded.', 'On the road to you.', 'Delivered. Live.'];
+  /* 02 / Delivery: Realistic 3D Orbital Gyroscope spinning with scroll */
+  const gyro = $('#gyro');
+  if (gyro) {
+    const r1 = $('#r1'), r2 = $('#r2'), r3 = $('#r3'), core = $('#core-node'), dcap = $('#dcap');
+    const PH = [
+      '01 // Architecture & UI Blueprint',
+      '02 // Security Audit & Hardening',
+      '03 // Production Build & Optimization',
+      '04 // Live Deployment & Handover'
+    ];
     SC.push([$('#s-deliver'), p => {
-      const sk = (a, b) => C((p - a) / (b - a));
-      const X = p < 0.5 ? L(300, 110, E(sk(0, 0.15))) : L(110, 620, E(sk(0.5, 0.7)));
-      const Y = p < 0.3 ? L(70, 212, E(sk(0.15, 0.3))) : p < 0.7 ? L(212, 90, E(sk(0.35, 0.5))) : p < 0.85 ? L(90, 278, E(sk(0.7, 0.8))) : L(278, 90, E(sk(0.85, 0.92)));
-      const T = L(520, 1000, E(sk(0.88, 1)));
-      set('tr', 'transform', `translate(${X},0)`);
-      set('cb', 'y2', Y);
-      set('sp', 'transform', `translate(0,${Y})`);
-      set('tk', 'transform', `translate(${T},0)`);
-      set('cx', 'transform', p < 0.3 ? 'translate(110,222)' : p < 0.8 ? `translate(${X},${Y + 10})` : `translate(${T + 100},288)`);
-      $('#dcap').textContent = PH[p < 0.3 ? 0 : p < 0.5 ? 1 : p < 0.88 ? 2 : 3];
+      const deg = p * 720;
+      gyro.style.transform = `rotateY(${deg * 0.5}deg) rotateX(${Math.sin(p * Math.PI) * 28}deg) scale(${L(0.82, 1.12, p)})`;
+      r1.style.transform = `rotateZ(${deg}deg) rotateX(65deg)`;
+      r2.style.transform = `rotateZ(${-deg * 1.3}deg) rotateY(55deg)`;
+      r3.style.transform = `rotateZ(${deg * 1.6}deg) rotateX(-45deg)`;
+      core.style.transform = `scale(${L(0.85, 1.15, E(p))})`;
+      dcap.textContent = PH[Math.min(3, Math.floor(p * 4))];
     }]);
   }
 
   const hp = $$('[data-hp]');
+  const scrubs = $$('.scrub');
+  const heroOrbit = $('#hero-orbit');
+  const heroInner = $('#hero-inner');
+  const mqTrack = $('#mq-track');
   let req = 0;
   const R = document.documentElement;
+
   function tick() {
     req = 0;
-    const vh = innerHeight, h = document.documentElement.scrollHeight - vh;
-    $('#bar').style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    const vh = innerHeight;
+    const h = document.documentElement.scrollHeight - vh;
+    const sy = scrollY;
+
+    $('#bar').style.transform = `scaleX(${h > 0 ? sy / h : 0})`;
+
+    /* Hero bidirectional 3D orbit & parallax */
+    if (!RM && heroOrbit && heroInner) {
+      const hp0 = C(sy / vh);
+      heroOrbit.style.transform = `rotate(${hp0 * 240}deg) scale(${L(1, 1.35, hp0)})`;
+      heroInner.style.transform = `translateY(${hp0 * 70}px) scale(${L(1, 0.92, hp0)})`;
+      heroInner.style.opacity = String(L(1, 0.15, hp0));
+    }
+
+    /* Marquee driven directly by scrollY (forward on down, reverse on up) */
+    if (!RM && mqTrack) {
+      mqTrack.style.transform = `translateX(${-(sy * 0.35) % 600}px)`;
+    }
+
+    /* Section theme & HUD chapter */
     let c = null;
     $$('[data-bg]').forEach(s => { if (s.getBoundingClientRect().top < vh * 0.5) c = s; });
     if (c) {
@@ -172,17 +172,29 @@
       const t = $('#ch');
       if (t) t.textContent = c.dataset.t;
     }
+
+    /* Bidirectional sticky scenes */
     SC.forEach(([el, fn]) => {
       const r = el.getBoundingClientRect();
-      el._p = Math.max(el._p || 0, C(-r.top / (r.height - vh)));
-      fn(RM ? 1 : el._p);
+      const p = C(-r.top / (r.height - vh));
+      fn(RM ? 1 : p);
     });
+
+    /* Bidirectional horizon glow */
     hp.forEach(e => {
       const r = e.getBoundingClientRect();
-      e._p = Math.max(e._p || 0, C((vh - r.top) / (vh * 1.3)));
-      e.style.setProperty('--hp', e._p.toFixed(3));
+      const p = C((vh - r.top) / (vh * 1.2));
+      e.style.setProperty('--hp', (RM ? 1 : p).toFixed(3));
+    });
+
+    /* Bidirectional .scrub elements */
+    scrubs.forEach(e => {
+      const r = e.getBoundingClientRect();
+      const p = RM ? 1 : C((vh - r.top) / (vh * 0.55));
+      e.style.setProperty('--p', p.toFixed(3));
     });
   }
+
   const rq = () => req || (req = requestAnimationFrame(tick));
   addEventListener('scroll', rq, { passive: true });
   addEventListener('resize', rq);

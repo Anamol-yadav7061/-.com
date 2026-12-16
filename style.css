@@ -1,11 +1,12 @@
 :root {
-  --bg: #08080c;
-  --fg: #f3f1ee;
+  --bg: #050508;
+  --fg: #f4f4f6;
   --ac: #ff2d55;
   --bl: #3b82f6;
-  --mu: rgba(145, 145, 160, 0.88);
-  --ln: rgba(127, 127, 127, 0.25);
-  --card: rgba(255, 255, 255, 0.04);
+  --cy: #00e5ff;
+  --mu: rgba(160, 165, 180, 0.85);
+  --ln: rgba(255, 255, 255, 0.12);
+  --card: rgba(255, 255, 255, 0.035);
 }
 
 * {
@@ -21,7 +22,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font: 17px/1.6 'Space Grotesk', system-ui, sans-serif;
-  transition: background-color 0.85s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: background-color 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -40,7 +41,7 @@ a {
   font-family: 'Bebas Neue', Impact, sans-serif;
   font-weight: 400;
   letter-spacing: 0.02em;
-  line-height: 0.92;
+  line-height: 0.9;
   margin: 0;
 }
 
@@ -94,7 +95,7 @@ select {
   bottom: 0;
   height: 3px;
   width: 100%;
-  background: linear-gradient(90deg, var(--ac), var(--bl));
+  background: linear-gradient(90deg, var(--ac), var(--bl), var(--cy));
   transform: scaleX(0);
   transform-origin: 0;
   z-index: 60;
@@ -112,10 +113,10 @@ header {
   gap: 16px;
   padding: calc(18px + env(safe-area-inset-top, 0px)) 28px 12px;
   font: 13px 'JetBrains Mono', monospace;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  background: rgba(8, 8, 12, 0.45);
-  border-bottom: 1px solid rgba(127, 127, 127, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(5, 5, 8, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 header .lg {
@@ -163,7 +164,7 @@ nav a.on {
   color: var(--ac);
 }
 
-/* Hero */
+/* Hero with scroll-linked 3D orbit */
 .hero {
   min-height: 100vh;
   display: grid;
@@ -172,6 +173,42 @@ nav a.on {
   padding: 120px 7vw 80px;
   position: relative;
   overflow: hidden;
+  perspective: 1200px;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.hero-orbit {
+  position: absolute;
+  right: -12vw;
+  top: 50%;
+  width: min(72vw, 760px);
+  height: min(72vw, 760px);
+  margin-top: calc(min(72vw, 760px) / -2);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 45, 85, 0.25);
+  box-shadow: inset 0 0 80px rgba(59, 130, 246, 0.12), 0 0 90px rgba(255, 45, 85, 0.12);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-orbit::before,
+.hero-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 229, 255, 0.28);
+}
+
+.hero-orbit::after {
+  inset: 28%;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 .hero-badge {
@@ -183,6 +220,7 @@ nav a.on {
   border-radius: 999px;
   border: 1px solid var(--ln);
   background: var(--card);
+  backdrop-filter: blur(8px);
 }
 
 .hero-badge img {
@@ -224,15 +262,8 @@ nav a.on {
   height: 60vw;
   right: -15vw;
   top: -5vw;
-  background: radial-gradient(circle, rgba(255, 45, 85, 0.32), rgba(59, 130, 246, 0.12) 45%, transparent 70%);
-  animation: dr 9s ease-in-out infinite alternate;
+  background: radial-gradient(circle, rgba(255, 45, 85, 0.28), rgba(59, 130, 246, 0.12) 45%, transparent 70%);
   pointer-events: none;
-}
-
-@keyframes dr {
-  to {
-    transform: translate(-8vw, 7vh) scale(1.2);
-  }
 }
 
 .sub {
@@ -279,22 +310,6 @@ nav a.on {
   box-shadow: 0 10px 28px rgba(255, 45, 85, 0.35);
 }
 
-.btn.pri::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45), transparent 70%);
-  transform: translateX(-120%);
-  animation: sw 3.4s ease-in-out infinite;
-}
-
-@keyframes sw {
-  60%,
-  100% {
-    transform: translateX(120%);
-  }
-}
-
 .cue {
   position: absolute;
   left: 7vw;
@@ -322,61 +337,14 @@ nav a.on {
 }
 
 /* =========================================================
-   DOWN-SWIPE-ONLY ANIMATION SYSTEM
-   - .rv, .rv-left, .rv-right, .rv-scale, .rv-flip
-   - Animates smoothly when swiping/scrolling DOWN (.on)
-   - If scrolled UP, .instant settles immediately without animation
+   BIDIRECTIONAL SCROLL-SCRUBBED REVEALS
+   - Driven by --p (0 to 1) in real time on scroll down & up
    ========================================================= */
-.rv,
-.rv-left,
-.rv-right,
-.rv-scale,
-.rv-flip {
-  opacity: 0;
+.scrub {
+  opacity: calc(0.15 + var(--p, 0) * 0.85);
+  transform: translateY(calc((1 - var(--p, 0)) * 50px)) scale(calc(0.94 + var(--p, 0) * 0.06));
+  filter: blur(calc((1 - var(--p, 0)) * 6px));
   will-change: transform, opacity, filter;
-  transition:
-    opacity 0.85s cubic-bezier(0.2, 0.9, 0.2, 1),
-    transform 0.85s cubic-bezier(0.2, 0.9, 0.2, 1),
-    filter 0.85s cubic-bezier(0.2, 0.9, 0.2, 1);
-}
-
-.rv {
-  transform: translateY(44px);
-  filter: blur(8px);
-}
-
-.rv-left {
-  transform: translateX(-54px);
-  filter: blur(6px);
-}
-
-.rv-right {
-  transform: translateX(54px);
-  filter: blur(6px);
-}
-
-.rv-scale {
-  transform: scale(0.88) translateY(24px);
-  filter: blur(6px);
-}
-
-.rv-flip {
-  transform: perspective(900px) rotateX(18deg) translateY(32px);
-  filter: blur(4px);
-}
-
-.rv.on,
-.rv-left.on,
-.rv-right.on,
-.rv-scale.on,
-.rv-flip.on {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-
-.instant {
-  transition: none !important;
 }
 
 /* Sticky scenes */
@@ -428,33 +396,36 @@ nav a.on {
   width: min(60vw, 400px);
   height: min(40vw, 250px);
   transform-style: preserve-3d;
-  transform: rotateX(62deg) rotateZ(-35deg);
+  will-change: transform;
 }
 
 .slab {
   position: absolute;
   inset: 0;
-  border: 2px solid var(--ln);
+  border: 1.5px solid var(--ln);
   border-radius: 14px;
-  background: rgba(24, 24, 34, 0.85);
+  background: rgba(18, 18, 28, 0.88);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: flex-end;
-  padding: 12px;
+  padding: 14px;
   font: 600 13px 'JetBrains Mono', monospace;
-  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
 }
 
 .slab.on {
   border-color: var(--ac);
-  box-shadow: 0 0 40px rgba(255, 45, 85, 0.55);
-  background: rgba(60, 14, 28, 0.92);
+  box-shadow: 0 0 45px rgba(255, 45, 85, 0.55);
+  background: rgba(55, 12, 26, 0.92);
 }
 
+/* 02 / Delivery: Realistic 3D Orbital Pipeline */
 .dl {
   display: grid;
   grid-template-rows: auto 1fr auto;
-  gap: 8px;
-  padding: 90px 5vw 30px;
+  align-items: center;
+  gap: 14px;
+  padding: 90px 6vw 34px;
   text-align: center;
 }
 
@@ -462,10 +433,53 @@ nav a.on {
   font-size: clamp(50px, 9vw, 120px);
 }
 
-.dl svg {
+.orbit-stage {
+  position: relative;
   width: 100%;
-  height: 100%;
-  max-height: 52vh;
+  height: 52vh;
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+}
+
+.gyro {
+  position: relative;
+  width: min(64vw, 340px);
+  height: min(64vw, 340px);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(59, 130, 246, 0.45);
+  box-shadow: 0 0 40px rgba(59, 130, 246, 0.2), inset 0 0 30px rgba(255, 45, 85, 0.15);
+}
+
+.ring.r2 {
+  inset: 14%;
+  border-color: rgba(255, 45, 85, 0.65);
+  border-style: dashed;
+}
+
+.ring.r3 {
+  inset: 28%;
+  border-color: rgba(0, 229, 255, 0.7);
+}
+
+.core-node {
+  position: absolute;
+  inset: 38%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff2d55, #3b82f6 70%, #050508);
+  box-shadow: 0 0 60px rgba(255, 45, 85, 0.65);
+  display: grid;
+  place-items: center;
+  font: 600 12px 'JetBrains Mono', monospace;
+  color: #fff;
+  letter-spacing: 0.08em;
 }
 
 .dl .cap {
@@ -474,13 +488,15 @@ nav a.on {
   color: var(--ac);
 }
 
+/* 03 / Outcome */
 .hz {
-  min-height: 140vh;
+  min-height: 135vh;
   position: relative;
   overflow: hidden;
   display: grid;
   align-content: start;
-  padding: 26vh 7vw 0;
+  padding: 24vh 7vw 0;
+  perspective: 1000px;
 }
 
 .hz h2 {
@@ -489,7 +505,7 @@ nav a.on {
 }
 
 .hz .sub {
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .hzg {
@@ -520,20 +536,14 @@ nav a.on {
 .mq div {
   display: inline-flex;
   gap: 40px;
-  animation: mq 28s linear infinite;
   font: 400 44px 'Bebas Neue', sans-serif;
   color: var(--ac);
+  will-change: transform;
 }
 
 .mq span:nth-child(even) {
   color: transparent;
   -webkit-text-stroke: 1px var(--fg);
-}
-
-@keyframes mq {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 /* Sections & Service Cards */
@@ -554,14 +564,13 @@ nav a.on {
   padding: 22px;
   cursor: pointer;
   background: var(--card);
-  transition: border-color 0.25s, transform 0.25s, background 0.25s, box-shadow 0.25s;
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
   text-align: left;
   color: inherit;
   font: inherit;
 }
 
 .svc:hover {
-  transform: translateY(-6px);
   border-color: var(--ac);
 }
 
@@ -701,22 +710,13 @@ select:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rv,
-  .rv-left,
-  .rv-right,
-  .rv-scale,
-  .rv-flip {
+  .scrub {
     opacity: 1;
     transform: none;
     filter: none;
   }
   .hero h1 b {
     transform: none;
-    animation: none;
-  }
-  .glow,
-  .mq div,
-  .btn.pri::after {
     animation: none;
   }
 }

@@ -17,97 +17,89 @@
   <header id="hd"></header>
 
   <main>
-    <section class="hero" data-bg="#08080c" data-fg="#f3f1ee" data-t="00 / Start">
+    <section class="hero" data-bg="#050508" data-fg="#f4f4f6" data-t="00 / Start">
       <div class="glow"></div>
-      <div class="hero-badge">
-        <img src="logo.jpg" alt="Anamol Kumar Yadav">
-        <span class="mono ac">// ANAMOL KUMAR YADAV &middot; WEB &amp; APP STUDIO</span>
+      <div class="hero-orbit" id="hero-orbit"></div>
+      <div class="hero-inner" id="hero-inner">
+        <div class="hero-badge">
+          <img src="logo.jpg" alt="Anamol Kumar Yadav">
+          <span class="mono ac">// ANAMOL KUMAR YADAV &middot; WEB &amp; APP STUDIO</span>
+        </div>
+        <h1 class="disp">
+          <span><b style="--i:1">WEBSITES</b></span>
+          <span><b style="--i:2" class="ac">&amp; APPS</b></span><br>
+          <span><b style="--i:3">BUILT TO</b></span>
+          <span><b style="--i:4">IMPRESS.</b></span>
+        </h1>
+        <p class="sub">Custom websites and mobile apps, designed, built, secured and delivered. Log in, place your order, and let&rsquo;s build it.</p>
+        <div class="cta" style="margin-top:20px">
+          <a class="btn pri" href="order.html">Order a project</a>
+          <a class="btn" href="#menu">See services</a>
+        </div>
       </div>
-      <h1 class="disp">
-        <span><b style="--i:1">WEBSITES</b></span>
-        <span><b style="--i:2" class="ac">&amp; APPS</b></span><br>
-        <span><b style="--i:3">BUILT TO</b></span>
-        <span><b style="--i:4">IMPRESS.</b></span>
-      </h1>
-      <p class="sub rv">Custom websites and mobile apps, designed, built, secured and delivered. Log in, place your order, and let&rsquo;s build it.</p>
-      <div class="cta rv">
-        <a class="btn pri" href="order.html">Order a project</a>
-        <a class="btn" href="#menu">See services</a>
-      </div>
-      <div class="cue mono">SWIPE DOWN</div>
+      <div class="cue mono">SCROLL</div>
     </section>
 
-    <section class="scene" id="s-layers" style="height:420vh" data-bg="#08080c" data-fg="#f3f1ee" data-t="01 / Layers">
+    <section class="scene" id="s-layers" style="height:400vh" data-bg="#050508" data-fg="#f4f4f6" data-t="01 / Layers">
       <div class="sticky lay">
         <div>
-          <p class="mono ac rv-left">// 01 &middot; EVERY LAYER</p>
-          <h2 class="disp rv-left">Every layer<br>matters.</h2>
+          <p class="mono ac scrub">// 01 &middot; EVERY LAYER</p>
+          <h2 class="disp scrub">Every layer<br>matters.</h2>
           <p id="lcap"></p>
         </div>
-        <div class="stage rv-scale">
+        <div class="stage">
           <div class="stk" id="stk"></div>
         </div>
       </div>
     </section>
 
-    <section class="scene" id="s-deliver" style="height:460vh" data-bg="#f4f2ee" data-fg="#0b0b10" data-t="02 / Delivery">
+    <section class="scene" id="s-deliver" style="height:420vh" data-bg="#0a0d16" data-fg="#f4f4f6" data-t="02 / Delivery">
       <div class="sticky dl">
-        <h2 class="disp rv-scale">We deliver.</h2>
-        <svg viewBox="0 0 800 400" role="img" aria-label="A crane loads a website container onto a truck" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="20" y1="340" x2="780" y2="340" stroke-width="3"/>
-          <path d="M20 356h760" stroke-dasharray="26 18" opacity=".35"/>
-          <line x1="30" y1="44" x2="770" y2="44" stroke-width="5" opacity=".4"/>
-          <path d="M60 44v296M740 44v296" opacity=".25"/>
-          <g transform="translate(110,302)"><rect x="-50" width="100" height="38" fill="#3b82f6"/><text x="0" y="25" text-anchor="middle" fill="#fff" stroke="none" font-family="Bebas Neue" font-size="22">APP</text></g>
-          <g transform="translate(110,262)"><rect x="-50" width="100" height="38" fill="#ffb800"/><text x="0" y="25" text-anchor="middle" fill="#000" stroke="none" font-family="Bebas Neue" font-size="22">API</text></g>
-          <g id="tk" transform="translate(520,0)" fill="currentColor">
-            <rect x="0" y="326" width="200" height="12"/>
-            <path d="M205 338v-42h34l16 22v20z"/>
-            <circle cx="30" cy="346" r="10"/><circle cx="90" cy="346" r="10"/><circle cx="150" cy="346" r="10"/><circle cx="230" cy="346" r="10"/>
-          </g>
-          <g id="cx" transform="translate(110,222)"><rect x="-50" width="100" height="38" fill="#ff2d55"/><text x="0" y="26" text-anchor="middle" fill="#fff" stroke="none" font-family="Bebas Neue" font-size="23">YOUR WEBSITE</text></g>
-          <g id="tr" transform="translate(300,0)">
-            <rect x="-26" y="38" width="52" height="16" rx="4" fill="currentColor"/>
-            <line id="cb" x1="0" y1="54" x2="0" y2="70"/>
-            <g id="sp" transform="translate(0,70)"><rect x="-34" width="68" height="10" rx="2" fill="currentColor"/><path d="M-30 10v6M30 10v6"/></g>
-          </g>
-        </svg>
-        <p class="cap" id="dcap">Your idea gets picked up.</p>
+        <h2 class="disp scrub">We deliver.</h2>
+        <div class="orbit-stage">
+          <div class="gyro" id="gyro">
+            <div class="ring r1" id="r1"></div>
+            <div class="ring r2" id="r2"></div>
+            <div class="ring r3" id="r3"></div>
+            <div class="core-node" id="core-node">LIVE</div>
+          </div>
+        </div>
+        <p class="cap" id="dcap">01 // Architecture &amp; UI Blueprint</p>
       </div>
     </section>
 
     <section class="hz" data-hp data-bg="#03123a" data-fg="#ffffff" data-t="03 / Outcome">
-      <p class="mono rv-left">// 03 &middot; THE OUTCOME</p>
-      <h2 class="disp rv-flip">Websites that work as hard as you do.</h2>
-      <p class="sub rv">Fast, secure and made to bring you customers. From the first sketch to the day it goes live.</p>
-      <div class="cta rv">
+      <p class="mono scrub">// 03 &middot; THE OUTCOME</p>
+      <h2 class="disp scrub">Websites that work as hard as you do.</h2>
+      <p class="sub scrub">Fast, secure and made to bring you customers. From the first sketch to the day it goes live.</p>
+      <div class="cta scrub" style="margin-top:20px">
         <a class="btn pri" href="order.html">Start your project</a>
       </div>
       <div class="hzg"></div>
     </section>
 
-    <div class="mq" id="mq" data-bg="#08080c" data-fg="#f3f1ee" data-t="04 / Services"></div>
+    <div class="mq" id="mq" data-bg="#050508" data-fg="#f4f4f6" data-t="04 / Services"></div>
 
-    <section class="sec" id="menu" data-bg="#08080c" data-fg="#f3f1ee" data-t="04 / Build your order">
-      <p class="mono ac rv-left">// 04 &middot; BUILD YOUR ORDER</p>
-      <h2 class="disp rv-right">Pick what you need.</h2>
-      <p class="sub rv">Tap the services you want, then continue to place your order. You will be asked to log in.</p>
+    <section class="sec" id="menu" data-bg="#050508" data-fg="#f4f4f6" data-t="04 / Build your order">
+      <p class="mono ac scrub">// 04 &middot; BUILD YOUR ORDER</p>
+      <h2 class="disp scrub">Pick what you need.</h2>
+      <p class="sub scrub">Tap the services you want, then continue to place your order. You will be asked to log in.</p>
       <div class="grid" id="menu-grid"></div>
-      <div class="cta rv" style="margin-top:28px">
+      <div class="cta scrub" style="margin-top:28px">
         <a class="btn pri" href="order.html">Continue to order (<span id="pk">0</span>)</a>
       </div>
     </section>
 
-    <section class="sec" data-bg="#08080c" data-fg="#f3f1ee" data-t="05 / Contact">
-      <p class="mono ac rv-left">// 05 &middot; CONTACT</p>
-      <h2 class="disp rv-right">Let&rsquo;s talk.</h2>
-      <form id="cf" class="rv-scale" style="max-width:520px" novalidate>
+    <section class="sec" data-bg="#050508" data-fg="#f4f4f6" data-t="05 / Contact">
+      <p class="mono ac scrub">// 05 &middot; CONTACT</p>
+      <h2 class="disp scrub">Let&rsquo;s talk.</h2>
+      <form id="cf" class="scrub" style="max-width:520px" novalidate>
         <label>Your message<textarea id="cm" rows="4"></textarea></label>
         <p id="cer" class="er" role="alert"></p>
         <button class="btn pri">Send message</button>
         <p id="cok" class="ok"></p>
       </form>
-      <div class="soc rv" data-so></div>
+      <div class="soc scrub" data-so></div>
     </section>
   </main>
 
