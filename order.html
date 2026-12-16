@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <title>Order | Anamol Kumar Yadav</title>
+</head>
+<body>
+  <div id="hud"></div>
+  <div id="bar"></div>
+  <header id="hd"></header>
+  <main class="box" data-bg="#08080c" data-fg="#f3f1ee" data-t="Order">
+    <p class="mono ac">// ORDER A WEBSITE OR APP</p>
+    <h1 class="disp" style="font-size:clamp(54px,12vw,96px)">Place your order</h1>
+    <div id="gate" hidden>
+      <p class="sub">Please log in first, so I know who to reply to.</p>
+      <a class="btn pri" href="login.html?next=order.html">Login to order</a>
+    </div>
+    <form id="of" novalidate>
+      <p class="mono">Logged in as <b class="ac" id="who"></b></p>
+      <label>What do you need?</label>
+      <div class="chk" id="chk"></div>
+      <label>Budget (optional)<input id="bd" placeholder="for example 20000 INR"></label>
+      <label>Deadline (optional)<input id="dl" placeholder="for example within 1 month"></label>
+      <label>About your project<textarea id="dt" rows="5"></textarea></label>
+      <p id="er" class="er" role="alert"></p>
+      <button class="btn pri">Send order</button>
+      <p id="ok" class="ok"></p>
+    </form>
+  </main>
+  <footer id="ft"></footer>
+  <script src="app.js"></script>
+</body>
+</html>
